@@ -1,0 +1,104 @@
+.angle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 2px 4px;
+}
+
+.angle__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.angle__dial {
+  position: relative;
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm), inset 0 0 0 4px rgba(255, 255, 255, 0.4);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.angle__dial:active {
+  cursor: grabbing;
+}
+
+.angle__ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+}
+
+.angle__needle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 2;
+}
+
+.angle__needle span {
+  display: block;
+  width: 38px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 1px;
+  transform-origin: 0% 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.angle__hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.angle__ticks span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted-2);
+  opacity: 0.6;
+}
+
+.angle__quick {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.angle__chip {
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-feature-settings: "tnum" 1;
+  transition: all 160ms ease;
+}
+
+.angle__chip.is-active {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
