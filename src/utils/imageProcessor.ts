@@ -10,7 +10,7 @@
  *   1. Draw source at target size
  *   2. Tone recipe   (filters.applyTone)        — pixel ops on ImageData
  *   3. Color tuning  (colorTune.applyColorTune) — pixel ops on ImageData
- *   4. Motion blur   (motionBlur.applyMotionBlur) — canvas compositing
+ *   4. Blur           (blurEffects.applyBlur) — canvas compositing
  *   5. Grain         (filters.applyGrain) on top of blur for crisp texture
  *
  * Notes on performance:
@@ -29,7 +29,7 @@ import {
   blendRecipe,
   getPreset,
 } from "./filters";
-import { applyMotionBlur } from "./motionBlur";
+import { applyBlur } from "./blurEffects";
 import type { EditState } from "../types";
 
 export interface RenderOptions {
@@ -100,18 +100,14 @@ export function renderEdit(
   applyColorTune(imageData.data, state.colorTune);
   destCtx.putImageData(imageData, 0, 0);
 
-  // Step 4 — motion blur via a scratch canvas. Skip if intensity is 0.
+  // Step 4 — blur via scratch canvas. Skip if intensity is 0.
   if (state.blur.intensity > 0) {
     const scratchCanvas = getScratch(width, height);
     const scratchCtx = scratchCanvas.getContext("2d");
     if (scratchCtx) {
       scratchCtx.clearRect(0, 0, width, height);
       scratchCtx.drawImage(destination, 0, 0);
-      applyMotionBlur(scratchCanvas, destination, {
-        intensity: state.blur.intensity,
-        angle: state.blur.angle,
-        softness: state.blur.softness,
-      });
+      applyBlur(scratchCanvas, destination, state.blur);
     }
   }
 

@@ -9,6 +9,7 @@ interface ExportPanelProps {
   sourceHeight: number;
   filterName: string;
   filterIntensity: number;
+  blurTypeName: string;
   blurIntensity: number;
   onExport: () => Promise<void> | void;
 }
@@ -20,6 +21,7 @@ export function ExportPanel({
   sourceHeight,
   filterName,
   filterIntensity,
+  blurTypeName,
   blurIntensity,
   onExport,
 }: ExportPanelProps) {
@@ -82,7 +84,11 @@ export function ExportPanel({
         </span>
         <span className="export-meta__pair">
           <dt>Blur</dt>
-          <dd>{blurIntensity > 0 ? `${Math.round(blurIntensity)}` : "Off"}</dd>
+          <dd>
+            {blurIntensity > 0
+              ? `${blurTypeName} · ${Math.round(blurIntensity)}`
+              : "Off"}
+          </dd>
         </span>
       </dl>
       <button

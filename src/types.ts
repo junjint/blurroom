@@ -54,13 +54,45 @@ export interface FilterPreset {
   recipe: ToneRecipe;
 }
 
+export type BlurType =
+  | "motion"
+  | "gaussian"
+  | "zoom"
+  | "radial"
+  | "tiltShift";
+
+export interface BlurTypeInfo {
+  id: BlurType;
+  name: string;
+  blurb: string;
+}
+
+/** Available blur modes shown in the Blur panel. */
+export const BLUR_TYPES: BlurTypeInfo[] = [
+  { id: "motion", name: "Motion", blurb: "Directional sweep" },
+  { id: "gaussian", name: "Gaussian", blurb: "Soft, even blur" },
+  { id: "zoom", name: "Zoom", blurb: "Radial speed streak" },
+  { id: "radial", name: "Radial", blurb: "Spin around a point" },
+  { id: "tiltShift", name: "Tilt-shift", blurb: "Focus band" },
+];
+
 export interface BlurState {
-  /** Maximum blur travel in pixels (0 = no blur). */
+  /** Active blur algorithm. */
+  type: BlurType;
+  /** Strength of the effect (0 = off, 100 = full). */
   intensity: number;
-  /** Direction of blur in degrees (0 = horizontal right, 90 = down). */
+  /** Motion: direction in degrees (0 = horizontal right, 90 = down). */
   angle: number;
-  /** Softness/falloff of the trailing samples (0 = linear, 100 = soft). */
+  /** Motion / zoom / radial: sample falloff (0 = linear, 100 = soft). */
   softness: number;
+  /** Origin X for zoom, radial, tilt-shift (0…100, image percent). */
+  centerX: number;
+  /** Origin Y for zoom, radial, tilt-shift (0…100, image percent). */
+  centerY: number;
+  /** Tilt-shift: height of the sharp band (0…100). */
+  focusSize: number;
+  /** Tilt-shift: vertical position of band center (0…100). */
+  focusPosition: number;
 }
 
 export interface ColorTuneState {
@@ -83,9 +115,14 @@ export interface EditState {
 }
 
 export const DEFAULT_BLUR: BlurState = {
+  type: "motion",
   intensity: 0,
   angle: 0,
   softness: 60,
+  centerX: 50,
+  centerY: 50,
+  focusSize: 28,
+  focusPosition: 50,
 };
 
 export const DEFAULT_COLOR_TUNE: ColorTuneState = {

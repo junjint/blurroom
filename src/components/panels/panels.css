@@ -206,3 +206,65 @@
   align-items: baseline;
   gap: 6px;
 }
+
+/* Blur type picker */
+.blur-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 400px) {
+  .blur-type-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.blur-type-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 10px 9px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  transition: border-color 180ms ease, background 180ms ease,
+    box-shadow 180ms ease;
+  min-height: 52px;
+}
+
+.blur-type-card:hover {
+  border-color: var(--line-strong);
+}
+
+.blur-type-card.is-active {
+  border-color: var(--ink);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.blur-type-card__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.blur-type-card__blurb {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  line-height: 1.3;
+}
+
+.blur-panel__active {
+  margin: 14px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  text-align: center;
+}

@@ -13,6 +13,7 @@ import type { ExportFormat } from "./utils/exportImage";
 import { getPreset } from "./utils/filters";
 import { loadImageFile } from "./utils/loadImage";
 import {
+  BLUR_TYPES,
   DEFAULT_BLUR,
   DEFAULT_COLOR_TUNE,
   DEFAULT_EDIT,
@@ -119,6 +120,11 @@ export default function App() {
   }, [source, edit, exportFormat, baseName]);
 
   const filterPreset = useMemo(() => getPreset(edit.filter), [edit.filter]);
+  const blurTypeName = useMemo(
+    () =>
+      BLUR_TYPES.find((t) => t.id === edit.blur.type)?.name ?? "Motion",
+    [edit.blur.type]
+  );
 
   return (
     <div className="app">
@@ -173,6 +179,7 @@ export default function App() {
                 sourceHeight={source.height}
                 filterName={filterPreset.name}
                 filterIntensity={edit.filterIntensity}
+                blurTypeName={blurTypeName}
                 blurIntensity={edit.blur.intensity}
                 onExport={handleExport}
               />
